@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour toi</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fira+Code&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #4a1d4f, #1d0b24 70%);
+  color: #ffe9ef;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: "Caveat", cursive, sans-serif;
+}
+main { width: 100%; max-width: 460px; }
+#terminal {
+  font-family: "Fira Code", monospace, sans-serif;
+  font-size: 14px;
+  color: #ff9db6;
+  line-height: 1.8;
+  min-height: 120px;
+}
+#letter { display: none; }
+#letter h1 { font-size: 46px; font-weight: 500; color: #ff7a9c; margin-bottom: 18px; }
+#letter p {
+  font-size: 26px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s, transform 1s;
+}
+#letter p.show { opacity: 1; transform: none; }
+button {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #ff7a9c;
+  color: #2a1233;
+  font-family: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid #ffe9ef; outline-offset: 3px; }
+#last { font-size: 34px; color: #ff7a9c; margin-top: 20px; display: none; }
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 24px;
+  animation: rise 5s linear forwards;
+  pointer-events: none;
+}
+@keyframes rise { to { transform: translateY(-110vh); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .heart { display: none; }
+  #letter p { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="terminal"></div>
+  <section id="letter">
+    <h1 id="title"></h1>
+    <div id="text"></div>
+    <button id="btn">Un dernier mot</button>
+    <p id="last"></p>
+  </section>
+</main>
+<script>
+const name = "Prénom";
+const code = [
+  "> loading feelings...",
+  "> compiling memories... done",
+  "> 0 errors, 1 love found",
+  "> opening letter for " + name
+];
+const lines = [
+  "Tu m'as demandé une lettre, alors j'ai mis mon cerveau en mode sentiments. C'est plus dur que de déboguer.",
+  "Je repense à notre premier rendez-vous. Je ne savais pas que ce jour-là, tout allait changer.",
+  "J'aime ta façon de rire, ta douceur, et la façon dont tu me soutiens quand rien ne marche.",
+  "Avec toi, mon quotidien n'a plus aucun bug. Merci d'être là."
+];
+const lastWord = "Je t'aime. Aujourd'hui, demain, et sans condition d'arrêt.";
+
+const terminal = document.getElementById("terminal");
+const letter = document.getElementById("letter");
+const text = document.getElementById("text");
+const btn = document.getElementById("btn");
+const last = document.getElementById("last");
+document.getElementById("title").textContent = "Pour toi, " + name;
+
+function wait(ms) {
+  return new Promise(function (resolve) { setTimeout(resolve, ms); });
+}
+
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "💗";
+  h.style.left = Math.random() * 95 + "vw";
+  document.body.appendChild(h);
+  setTimeout(function () { h.remove(); }, 5000);
+}
+
+async function start() {
+  for (const line of code) {
+    terminal.innerHTML += line + "<br>";
+    await wait(900);
+  }
+  terminal.style.display = "none";
+  letter.style.display = "block";
+  for (const line of lines) {
+    const p = document.createElement("p");
+    p.textContent = line;
+    text.appendChild(p);
+    await wait(100);
+    p.classList.add("show");
+    heart();
+    await wait(2200);
+  }
+  btn.style.display = "inline-block";
+}
+
+btn.addEventListener("click", function () {
+  btn.style.display = "none";
+  last.textContent = lastWord;
+  last.style.display = "block";
+  for (let i = 0; i < 12; i++) {
+    setTimeout(heart, i * 250);
+  }
+});
+
+start();
+</script>
+</body>
+</html>
